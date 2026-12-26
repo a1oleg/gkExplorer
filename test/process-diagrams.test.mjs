@@ -10,12 +10,13 @@ const require = createRequire(import.meta.url);
 const { PROCESS_ACTIONS, buildUserUpdateDiagram } = require('../extension/processDiagram.js');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const extensionRoot = path.join(root, 'extension');
+const normalizeNewlines = value => value.replace(/\r\n/g, '\n');
 
 test('committed userUpdate diagrams are current outputs of the real ProcessModels', () => {
   for (const action of PROCESS_ACTIONS) {
     const fresh = buildUserUpdateDiagram(extensionRoot, action.side);
     const committedPath = path.join(root, 'diagrams', action.fileName);
-    assert.equal(fs.readFileSync(committedPath, 'utf8'), fresh.xml, `${action.fileName} is stale; run npm run diagrams:user-update`);
+    assert.equal(normalizeNewlines(fs.readFileSync(committedPath, 'utf8')), normalizeNewlines(fresh.xml), `${action.fileName} is stale; run npm run diagrams:user-update`);
     const model = JSON.parse(fs.readFileSync(path.join(extensionRoot, 'processes', action.modelFile), 'utf8'));
     assert.equal(model.processKey, 'user.update');
     assert(model.steps.some(step => step.logicAtom === 'guard.min_preserves_full'));

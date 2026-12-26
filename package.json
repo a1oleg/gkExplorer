@@ -18,7 +18,7 @@
     "test": "node --test test/*.test.mjs",
     "mcp": "node src/mcp.mjs",
     "extension:test": "node --test extension/*.test.js",
-    "extension:package": "npx @vscode/vsce package --cwd extension",
+    "extension:package": "cd extension && npx @vscode/vsce package",
     "diagrams:user-update": "node scripts/renderUserUpdateDiagrams.mjs"
   },
   "dependencies": {

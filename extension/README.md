@@ -32,7 +32,8 @@ the active sidebar exposes only the two process diagram commands.
 npm test
 npm run extension:test
 npm run diagrams:user-update
-npx @vscode/vsce package --cwd extension
+cd extension
+npx @vscode/vsce package
 ```
 
 The generated diagrams are committed under `diagrams/` and can be inspected or
