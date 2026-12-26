@@ -1,0 +1,1656 @@
+{
+  "schema": "graphKoda.processModel.v0",
+  "modelVersion": "0.1.0",
+  "id": "process:user.update:reference",
+  "processKey": "user.update",
+  "title": "Apply an incoming user/person snapshot update · macOS reference",
+  "platform": "macos-swift",
+  "role": "reference",
+  "summary": "Reference macOS/Swift implementation of the user-update process.",
+  "triggers": [
+    {
+      "kind": "incoming_peer_updates",
+      "description": "User snapshot update enters the host's user/peer update path."
+    }
+  ],
+  "states": [
+    {
+      "id": "ContactState",
+      "operations": [
+        "conditional_update",
+        "read"
+      ],
+      "fields": [
+        "contact"
+      ],
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:227:28:227:60",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:171:20:171:117",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:225:24:225:131",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:225:88:225:130",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:226:23:226:97"
+      ]
+    },
+    {
+      "id": "PresenceRecord",
+      "operations": [
+        "merge",
+        "write"
+      ],
+      "fields": [
+        "presence.lastActivity",
+        "presence.status"
+      ],
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:221:4:221:107",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:459:29:459:64",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:459:8:461:9",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:462:8:477:9",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:464:12:464:35",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:464:12:464:46",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:470:16:473:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:470:34:470:77",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:472:20:472:43",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:472:20:472:54",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:480:4:480:54",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:482:4:487:6",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:483:8:485:9",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:484:12:484:127",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:484:19:484:127"
+      ]
+    },
+    {
+      "id": "StoryVisibility",
+      "operations": [
+        "conditional_reconcile"
+      ],
+      "fields": [
+        "story.filtered",
+        "story.hidden",
+        "story.subscription"
+      ],
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:331:24:331:700",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:331:31:331:700",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:388:12:388:36",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:389:12:393:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:390:16:390:37",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:392:16:392:49",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:397:12:397:609",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:397:19:397:609",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:228:4:269:5",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:230:12:256:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:231:16:235:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:231:19:231:90",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:232:20:232:95#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:232:20:232:95#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:232:43:232:95",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:234:20:234:108",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:236:16:242:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:236:19:236:89",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:237:20:237:93#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:237:20:237:93#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:237:43:237:93",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:240:24:240:110",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:244:16:248:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:244:19:244:88",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:245:20:245:93#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:245:20:245:93#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:245:43:245:93",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:247:20:247:106",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:249:16:255:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:249:19:249:91",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:250:20:250:95#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:250:20:250:95#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:250:43:250:95",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:253:24:253:112",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:258:12:262:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:258:15:258:86",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:259:16:259:91#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:259:16:259:91#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:259:39:259:91",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:261:16:261:104",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:263:12:267:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:263:15:263:84",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:264:16:264:89#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:264:16:264:89#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:264:39:264:89",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:266:16:266:102",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:320:4:453:6",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:334:16:334:50",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:340:16:342:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:357:20:387:21",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:358:24:386:25",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:359:28:371:29",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:359:31:359:105",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:360:32:360:107#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:360:32:360:107#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:360:55:360:107",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:362:32:362:120",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:364:32:370:33",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:364:35:364:108",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:365:36:365:109#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:365:36:365:109#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:365:59:365:109",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:368:40:368:126",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:373:28:385:29",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:373:31:373:103",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:374:32:374:105#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:374:32:374:105#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:374:55:374:105",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:376:32:376:118",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:378:32:384:33",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:378:35:378:110",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:379:36:379:111#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:379:36:379:111#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:379:59:379:111",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:382:40:382:128"
+      ]
+    },
+    {
+      "id": "UserRecord",
+      "operations": [
+        "merge",
+        "read",
+        "validate",
+        "write"
+      ],
+      "fields": [
+        "access.hash",
+        "bot.info",
+        "contact",
+        "display.color",
+        "emoji",
+        "flags",
+        "id",
+        "min",
+        "photo",
+        "story.hidden",
+        "username"
+      ],
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:210:16:335:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:275:28:279:29",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:367:16:367:173",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:367:26:367:173",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:145:30:145:110",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:145:8:176:9",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:160:28:162:29",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:165:23:167:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:169:16:172:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:192:24:194:25",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:197:19:199:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:320:4:453:6",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:326:12:326:73",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:326:22:326:73",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:351:12:351:96",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:351:22:351:96",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:470:16:473:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:482:4:487:6"
+      ]
+    },
+    {
+      "id": "UserStore",
+      "operations": [
+        "write"
+      ],
+      "fields": [],
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:320:4:453:6"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "step:guard.min_preserves_full",
+      "kind": "guard",
+      "label": "A minimal incoming user snapshot must not downgrade an existing full/local user record",
+      "logicAtom": "guard.min_preserves_full",
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:210:16:335:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:275:28:279:29",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:160:28:162:29",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:165:23:167:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:169:16:172:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:192:24:194:25",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:197:19:199:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:470:16:473:17"
+      ],
+      "sequence": 1
+    },
+    {
+      "id": "step:transform.merge_user_snapshot",
+      "kind": "transform",
+      "label": "Incoming snapshot fields are merged with an existing user record while existing fields remain represented",
+      "logicAtom": "transform.merge_user_snapshot",
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:367:16:367:173",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:367:26:367:173",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:145:30:145:110",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:145:8:176:9",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:320:4:453:6",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:326:12:326:73",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:326:22:326:73",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:351:12:351:96",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:351:22:351:96",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:482:4:487:6"
+      ],
+      "sequence": 2
+    },
+    {
+      "id": "step:conditional.contact_update",
+      "kind": "effect",
+      "label": "The user's contact signal (isContact/contact flag) branches into a secondary contact-related state update",
+      "logicAtom": "conditional.contact_update",
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:227:28:227:60",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:171:20:171:117",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:225:24:225:131",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:225:88:225:130",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:226:23:226:97"
+      ],
+      "sequence": 3
+    },
+    {
+      "id": "step:effect.reconcile_story_subscriptions",
+      "kind": "effect",
+      "label": "Contact/visibility changes trigger reconciliation of hidden/filtered story subscriptions",
+      "logicAtom": "effect.reconcile_story_subscriptions",
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:331:24:331:700",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:331:31:331:700",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:388:12:388:36",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:389:12:393:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:390:16:390:37",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:392:16:392:49",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:397:12:397:609",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:397:19:397:609",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:228:4:269:5",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:230:12:256:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:231:16:235:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:231:19:231:90",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:232:20:232:95#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:232:20:232:95#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:232:43:232:95",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:234:20:234:108",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:236:16:242:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:236:19:236:89",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:237:20:237:93#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:237:20:237:93#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:237:43:237:93",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:240:24:240:110",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:244:16:248:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:244:19:244:88",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:245:20:245:93#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:245:20:245:93#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:245:43:245:93",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:247:20:247:106",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:249:16:255:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:249:19:249:91",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:250:20:250:95#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:250:20:250:95#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:250:43:250:95",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:253:24:253:112",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:258:12:262:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:258:15:258:86",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:259:16:259:91#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:259:16:259:91#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:259:39:259:91",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:261:16:261:104",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:263:12:267:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:263:15:263:84",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:264:16:264:89#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:264:16:264:89#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:264:39:264:89",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:266:16:266:102",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:320:4:453:6",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:334:16:334:50",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:340:16:342:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:357:20:387:21",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:358:24:386:25",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:359:28:371:29",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:359:31:359:105",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:360:32:360:107#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:360:32:360:107#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:360:55:360:107",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:362:32:362:120",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:364:32:370:33",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:364:35:364:108",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:365:36:365:109#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:365:36:365:109#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:365:59:365:109",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:368:40:368:126",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:373:28:385:29",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:373:31:373:103",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:374:32:374:105#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:374:32:374:105#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:374:55:374:105",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:376:32:376:118",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:378:32:384:33",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:378:35:378:110",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:379:36:379:111#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:379:36:379:111#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:379:59:379:111",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:382:40:382:128"
+      ],
+      "sequence": 4
+    },
+    {
+      "id": "step:effect.persist_user_record",
+      "kind": "effect",
+      "label": "The merged/updated user record is persisted into the user/peer store (transaction or reducer state)",
+      "logicAtom": "effect.persist_user_record",
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:320:4:453:6"
+      ],
+      "sequence": 5
+    },
+    {
+      "id": "step:effect.update_presence",
+      "kind": "effect",
+      "label": "User presence/status data is merged or updated as a separate effect of applying the snapshot",
+      "logicAtom": "effect.update_presence",
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:221:4:221:107",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:459:29:459:64",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:459:8:461:9",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:462:8:477:9",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:464:12:464:35",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:464:12:464:46",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:470:16:473:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:470:34:470:77",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:472:20:472:43",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:472:20:472:54",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:480:4:480:54",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:482:4:487:6",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:483:8:485:9",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:484:12:484:127",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:484:19:484:127"
+      ],
+      "sequence": 6
+    }
+  ],
+  "logicAtoms": [
+    {
+      "id": "guard.min_preserves_full",
+      "group": "guard",
+      "description": "A minimal incoming user snapshot must not downgrade an existing full/local user record; the existing full data is kept or merged under a min guard.",
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:210:16:335:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:275:28:279:29",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:160:28:162:29",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:165:23:167:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:169:16:172:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:192:24:194:25",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:197:19:199:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:470:16:473:17"
+      ],
+      "evidenceCount": 8,
+      "details": {
+        "units": [
+          "TelegramUser.merge(apiUser)",
+          "updatePeerPresences",
+          "updatePeers"
+        ]
+      }
+    },
+    {
+      "id": "transform.merge_user_snapshot",
+      "group": "transform",
+      "description": "Incoming snapshot fields are merged with an existing user record while existing fields remain represented.",
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:367:16:367:173",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:367:26:367:173",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:145:30:145:110",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:145:8:176:9",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:320:4:453:6",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:326:12:326:73",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:326:22:326:73",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:351:12:351:96",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:351:22:351:96",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:482:4:487:6"
+      ],
+      "evidenceCount": 10,
+      "details": {
+        "units": [
+          "TelegramUser.merge(telegramUser)",
+          "updatePeerPresences",
+          "updatePeers",
+          "updatePeersCustom"
+        ]
+      }
+    },
+    {
+      "id": "conditional.contact_update",
+      "group": "cascade",
+      "description": "The user's contact signal (isContact/contact flag) branches into a secondary contact-related state update.",
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:227:28:227:60",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:171:20:171:117",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:225:24:225:131",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:225:88:225:130",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:226:23:226:97"
+      ],
+      "evidenceCount": 5,
+      "details": {
+        "units": [
+          "TelegramUser.merge(apiUser)",
+          "_internal_updatePeerIsContact",
+          "updatePeers"
+        ]
+      }
+    },
+    {
+      "id": "effect.reconcile_story_subscriptions",
+      "group": "cascade",
+      "description": "Contact/visibility changes trigger reconciliation of hidden/filtered story subscriptions.",
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:331:24:331:700",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:331:31:331:700",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:388:12:388:36",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:389:12:393:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:390:16:390:37",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:392:16:392:49",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:397:12:397:609",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:397:19:397:609",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:228:4:269:5",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:230:12:256:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:231:16:235:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:231:19:231:90",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:232:20:232:95#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:232:20:232:95#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:232:43:232:95",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:234:20:234:108",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:236:16:242:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:236:19:236:89",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:237:20:237:93#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:237:20:237:93#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:237:43:237:93",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:240:24:240:110",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:244:16:248:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:244:19:244:88",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:245:20:245:93#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:245:20:245:93#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:245:43:245:93",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:247:20:247:106",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:249:16:255:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:249:19:249:91",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:250:20:250:95#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:250:20:250:95#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:250:43:250:95",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:253:24:253:112",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:258:12:262:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:258:15:258:86",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:259:16:259:91#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:259:16:259:91#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:259:39:259:91",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:261:16:261:104",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:263:12:267:13",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:263:15:263:84",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:264:16:264:89#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:264:16:264:89#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:264:39:264:89",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:266:16:266:102",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:320:4:453:6",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:334:16:334:50",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:340:16:342:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:357:20:387:21",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:358:24:386:25",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:359:28:371:29",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:359:31:359:105",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:360:32:360:107#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:360:32:360:107#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:360:55:360:107",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:362:32:362:120",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:364:32:370:33",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:364:35:364:108",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:365:36:365:109#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:365:36:365:109#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:365:59:365:109",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:368:40:368:126",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:373:28:385:29",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:373:31:373:103",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:374:32:374:105#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:374:32:374:105#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:374:55:374:105",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:376:32:376:118",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:378:32:384:33",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:378:35:378:110",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:379:36:379:111#property:peerIds",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:379:36:379:111#property:state",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:379:59:379:111",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:382:40:382:128"
+      ],
+      "evidenceCount": 75,
+      "details": {
+        "units": [
+          "TelegramUser.merge(apiUser)",
+          "TelegramUser.merge(telegramUser)",
+          "_internal_updatePeerIsContact",
+          "updatePeersCustom"
+        ]
+      }
+    },
+    {
+      "id": "effect.persist_user_record",
+      "group": "effect",
+      "description": "The merged/updated user record is persisted into the user/peer store (transaction or reducer state).",
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:320:4:453:6"
+      ],
+      "evidenceCount": 1,
+      "details": {
+        "units": [
+          "updatePeersCustom"
+        ]
+      }
+    },
+    {
+      "id": "effect.update_presence",
+      "group": "effect",
+      "description": "User presence/status data is merged or updated as a separate effect of applying the snapshot.",
+      "evidenceIds": [
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:221:4:221:107",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:459:29:459:64",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:459:8:461:9",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:462:8:477:9",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:464:12:464:35",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:464:12:464:46",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:470:16:473:17",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:470:34:470:77",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:472:20:472:43",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:472:20:472:54",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:480:4:480:54",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:482:4:487:6",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:483:8:485:9",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:484:12:484:127",
+        "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:484:19:484:127"
+      ],
+      "evidenceCount": 15,
+      "details": {
+        "units": [
+          "updatePeerPresences",
+          "updatePeers"
+        ]
+      }
+    }
+  ],
+  "extensions": [],
+  "evidence": [
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:210:16:335:17",
+      "unit": "TelegramUser.merge(apiUser)",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+      "kind": "decision",
+      "syntax": "if !isMin",
+      "name": "if",
+      "startLine": 210
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:227:28:227:60",
+      "unit": "TelegramUser.merge(apiUser)",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+      "kind": "call",
+      "syntax": "userFlags.insert(.mutualContact)",
+      "name": "insert",
+      "startLine": 227
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:275:28:279:29",
+      "unit": "TelegramUser.merge(apiUser)",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+      "kind": "decision",
+      "syntax": "if isMin",
+      "name": "if",
+      "startLine": 275
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:331:24:331:700",
+      "unit": "TelegramUser.merge(apiUser)",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+      "kind": "return",
+      "syntax": "return TelegramUser(id: lhs.id, accessHash: accessHash, firstName: lhs.firstName, lastName: lhs.lastName, username: lhs.username, phone: lhs.phone, photo: telegramPhoto, botInfo: botInfo, restrictionInfo: restrictionInfo, flags: userFlags, emojiStatus: emojiStatus.flatMap(PeerEmojiStatus.init(apiStatus:)), usernames: lhs.usernames, storiesHidden: lhs.storiesHidden, nameColor: nameColor, backgroundEmojiId: backgroundEmojiId, profileColor: profileColorIndex.flatMap { PeerNameColor(rawValue: $0) }, profileBackgroundEmojiId: profileBackgroundEmojiId, subscriberCount: subscriberCount, verificationIconFileId: lhs.verificationIconFileId, linkedCommunityId: linkedCommunityId)",
+      "name": "return",
+      "startLine": 331
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:331:31:331:700",
+      "unit": "TelegramUser.merge(apiUser)",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+      "kind": "call",
+      "syntax": "TelegramUser(id: lhs.id, accessHash: accessHash, firstName: lhs.firstName, lastName: lhs.lastName, username: lhs.username, phone: lhs.phone, photo: telegramPhoto, botInfo: botInfo, restrictionInfo: restrictionInfo, flags: userFlags, emojiStatus: emojiStatus.flatMap(PeerEmojiStatus.init(apiStatus:)), usernames: lhs.usernames, storiesHidden: lhs.storiesHidden, nameColor: nameColor, backgroundEmojiId: backgroundEmojiId, profileColor: profileColorIndex.flatMap { PeerNameColor(rawValue: $0) }, profileBackgroundEmojiId: profileBackgroundEmojiId, subscriberCount: subscriberCount, verificationIconFileId: lhs.verificationIconFileId, linkedCommunityId: linkedCommunityId)",
+      "name": "TelegramUser",
+      "startLine": 331
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:367:16:367:173",
+      "unit": "TelegramUser.merge(telegramUser)",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+      "kind": "write",
+      "syntax": "botInfo = BotUserInfo(flags: rhsBotInfo.flags.union(lhsBotInfo.flags.intersection(botFlagsKeptOnMinUpdate)), inlinePlaceholder: rhsBotInfo.inlinePlaceholder)",
+      "name": "=",
+      "startLine": 367
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:367:26:367:173",
+      "unit": "TelegramUser.merge(telegramUser)",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+      "kind": "call",
+      "syntax": "BotUserInfo(flags: rhsBotInfo.flags.union(lhsBotInfo.flags.intersection(botFlagsKeptOnMinUpdate)), inlinePlaceholder: rhsBotInfo.inlinePlaceholder)",
+      "name": "BotUserInfo",
+      "startLine": 367
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:388:12:388:36",
+      "unit": "TelegramUser.merge(telegramUser)",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+      "kind": "binding",
+      "syntax": "var storiesHidden: Bool?",
+      "name": "storiesHidden",
+      "startLine": 388
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:389:12:393:13",
+      "unit": "TelegramUser.merge(telegramUser)",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+      "kind": "decision",
+      "syntax": "if let value = rhs.storiesHidden",
+      "name": "if",
+      "startLine": 389
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:390:16:390:37",
+      "unit": "TelegramUser.merge(telegramUser)",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+      "kind": "write",
+      "syntax": "storiesHidden = value",
+      "name": "=",
+      "startLine": 390
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:392:16:392:49",
+      "unit": "TelegramUser.merge(telegramUser)",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+      "kind": "write",
+      "syntax": "storiesHidden = lhs.storiesHidden",
+      "name": "=",
+      "startLine": 392
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:397:12:397:609",
+      "unit": "TelegramUser.merge(telegramUser)",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+      "kind": "return",
+      "syntax": "return TelegramUser(id: lhs.id, accessHash: accessHash, firstName: lhs.firstName, lastName: lhs.lastName, username: lhs.username, phone: lhs.phone, photo: photo, botInfo: botInfo, restrictionInfo: restrictionInfo, flags: userFlags, emojiStatus: emojiStatus, usernames: lhs.usernames, storiesHidden: storiesHidden, nameColor: rhs.nameColor, backgroundEmojiId: rhs.backgroundEmojiId, profileColor: rhs.profileColor, profileBackgroundEmojiId: rhs.profileBackgroundEmojiId, subscriberCount: rhs.subscriberCount, verificationIconFileId: rhs.verificationIconFileId, linkedCommunityId: linkedCommunityId)",
+      "name": "return",
+      "startLine": 397
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift:397:19:397:609",
+      "unit": "TelegramUser.merge(telegramUser)",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+      "kind": "call",
+      "syntax": "TelegramUser(id: lhs.id, accessHash: accessHash, firstName: lhs.firstName, lastName: lhs.lastName, username: lhs.username, phone: lhs.phone, photo: photo, botInfo: botInfo, restrictionInfo: restrictionInfo, flags: userFlags, emojiStatus: emojiStatus, usernames: lhs.usernames, storiesHidden: storiesHidden, nameColor: rhs.nameColor, backgroundEmojiId: rhs.backgroundEmojiId, profileColor: rhs.profileColor, profileBackgroundEmojiId: rhs.profileBackgroundEmojiId, subscriberCount: rhs.subscriberCount, verificationIconFileId: rhs.verificationIconFileId, linkedCommunityId: linkedCommunityId)",
+      "name": "TelegramUser",
+      "startLine": 397
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:145:30:145:110",
+      "unit": "updatePeers",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "TelegramUser.merge(transaction.getPeer(user.peerId) as? TelegramUser, rhs: user)",
+      "name": "merge",
+      "startLine": 145
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:145:8:176:9",
+      "unit": "updatePeers",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if let telegramUser = TelegramUser.merge(transaction.getPeer(user.peerId) as? TelegramUser, rhs: user)",
+      "name": "if",
+      "startLine": 145
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:160:28:162:29",
+      "unit": "updatePeers",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if !isMin && storiesUnavailable",
+      "name": "if",
+      "startLine": 160
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:165:23:167:17",
+      "unit": "updatePeers",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if !isMin && storiesUnavailable",
+      "name": "if",
+      "startLine": 165
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:169:16:172:17",
+      "unit": "updatePeers",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if !isMin",
+      "name": "if",
+      "startLine": 169
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:171:20:171:117",
+      "unit": "updatePeers",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "_internal_updatePeerIsContact(transaction: transaction, user: telegramUser, isContact: isContact)",
+      "name": "_internal_updatePeerIsContact",
+      "startLine": 171
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:192:24:194:25",
+      "unit": "updatePeers",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if !isMin && storiesUnavailable",
+      "name": "if",
+      "startLine": 192
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:197:19:199:13",
+      "unit": "updatePeers",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if !isMin && storiesUnavailable",
+      "name": "if",
+      "startLine": 197
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:221:4:221:107",
+      "unit": "updatePeers",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "updatePeerPresences(transaction: transaction, accountPeerId: accountPeerId, peerPresences: peers.users)",
+      "name": "updatePeerPresences",
+      "startLine": 221
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:225:24:225:131",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "shouldKeepUserStoriesInFeed(peerId: user.id, isContactOrMember: transaction.isPeerContact(peerId: user.id))",
+      "name": "shouldKeepUserStoriesInFeed",
+      "startLine": 225
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:225:88:225:130",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.isPeerContact(peerId: user.id)",
+      "name": "isPeerContact",
+      "startLine": 225
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:226:23:226:97",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "shouldKeepUserStoriesInFeed(peerId: user.id, isContactOrMember: isContact)",
+      "name": "shouldKeepUserStoriesInFeed",
+      "startLine": 226
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:228:4:269:5",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if previousValue != updatedValue, let storiesHidden = user.storiesHidden",
+      "name": "if",
+      "startLine": 228
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:230:12:256:13",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if storiesHidden",
+      "name": "if",
+      "startLine": 230
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:231:16:235:17",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if transaction.storySubscriptionsContains(key: .filtered, peerId: user.id)",
+      "name": "if",
+      "startLine": 231
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:231:19:231:90",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.storySubscriptionsContains(key: .filtered, peerId: user.id)",
+      "name": "storySubscriptionsContains",
+      "startLine": 231
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:232:20:232:95#property:peerIds",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "peerIds",
+      "startLine": 232
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:232:20:232:95#property:state",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "state",
+      "startLine": 232
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:232:43:232:95",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "getAllStorySubscriptions",
+      "startLine": 232
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:234:20:234:108",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.replaceAllStorySubscriptions(key: .filtered, state: state, peerIds: peerIds)",
+      "name": "replaceAllStorySubscriptions",
+      "startLine": 234
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:236:16:242:17",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if !transaction.storySubscriptionsContains(key: .hidden, peerId: user.id)",
+      "name": "if",
+      "startLine": 236
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:236:19:236:89",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "!transaction.storySubscriptionsContains(key: .hidden, peerId: user.id)",
+      "name": "storySubscriptionsContains",
+      "startLine": 236
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:237:20:237:93#property:peerIds",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "peerIds",
+      "startLine": 237
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:237:20:237:93#property:state",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "state",
+      "startLine": 237
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:237:43:237:93",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "getAllStorySubscriptions",
+      "startLine": 237
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:240:24:240:110",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.replaceAllStorySubscriptions(key: .hidden, state: state, peerIds: peerIds)",
+      "name": "replaceAllStorySubscriptions",
+      "startLine": 240
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:244:16:248:17",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if transaction.storySubscriptionsContains(key: .hidden, peerId: user.id)",
+      "name": "if",
+      "startLine": 244
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:244:19:244:88",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.storySubscriptionsContains(key: .hidden, peerId: user.id)",
+      "name": "storySubscriptionsContains",
+      "startLine": 244
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:245:20:245:93#property:peerIds",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "peerIds",
+      "startLine": 245
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:245:20:245:93#property:state",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "state",
+      "startLine": 245
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:245:43:245:93",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "getAllStorySubscriptions",
+      "startLine": 245
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:247:20:247:106",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.replaceAllStorySubscriptions(key: .hidden, state: state, peerIds: peerIds)",
+      "name": "replaceAllStorySubscriptions",
+      "startLine": 247
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:249:16:255:17",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if !transaction.storySubscriptionsContains(key: .filtered, peerId: user.id)",
+      "name": "if",
+      "startLine": 249
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:249:19:249:91",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "!transaction.storySubscriptionsContains(key: .filtered, peerId: user.id)",
+      "name": "storySubscriptionsContains",
+      "startLine": 249
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:250:20:250:95#property:peerIds",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "peerIds",
+      "startLine": 250
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:250:20:250:95#property:state",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "state",
+      "startLine": 250
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:250:43:250:95",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "getAllStorySubscriptions",
+      "startLine": 250
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:253:24:253:112",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.replaceAllStorySubscriptions(key: .filtered, state: state, peerIds: peerIds)",
+      "name": "replaceAllStorySubscriptions",
+      "startLine": 253
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:258:12:262:13",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if transaction.storySubscriptionsContains(key: .filtered, peerId: user.id)",
+      "name": "if",
+      "startLine": 258
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:258:15:258:86",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.storySubscriptionsContains(key: .filtered, peerId: user.id)",
+      "name": "storySubscriptionsContains",
+      "startLine": 258
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:259:16:259:91#property:peerIds",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "peerIds",
+      "startLine": 259
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:259:16:259:91#property:state",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "state",
+      "startLine": 259
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:259:39:259:91",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "getAllStorySubscriptions",
+      "startLine": 259
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:261:16:261:104",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.replaceAllStorySubscriptions(key: .filtered, state: state, peerIds: peerIds)",
+      "name": "replaceAllStorySubscriptions",
+      "startLine": 261
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:263:12:267:13",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if transaction.storySubscriptionsContains(key: .hidden, peerId: user.id)",
+      "name": "if",
+      "startLine": 263
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:263:15:263:84",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.storySubscriptionsContains(key: .hidden, peerId: user.id)",
+      "name": "storySubscriptionsContains",
+      "startLine": 263
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:264:16:264:89#property:peerIds",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "peerIds",
+      "startLine": 264
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:264:16:264:89#property:state",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "state",
+      "startLine": 264
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:264:39:264:89",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "getAllStorySubscriptions",
+      "startLine": 264
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:266:16:266:102",
+      "unit": "_internal_updatePeerIsContact",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.replaceAllStorySubscriptions(key: .hidden, state: state, peerIds: peerIds)",
+      "name": "replaceAllStorySubscriptions",
+      "startLine": 266
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:320:4:453:6",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.updatePeersInternal(peers, update: { previous, updated in\r\n        let peerId = updated.id\r\n        \r\n        var updated = updated\r\n        \r\n        if let previous = previous as? TelegramUser, let updatedUser = updated as? TelegramUser {\r\n            updated = TelegramUser.merge(lhs: previous, rhs: updatedUser)\r\n        }\r\n        \r\n        if let updatedChannel = updated as? TelegramChannel {\r\n            var wasMember = false\r\n            var wasHidden: Bool?\r\n            if let previous = previous as? TelegramChannel {\r\n                wasMember = previous.participationStatus == .member\r\n                wasHidden = previous.storiesHidden\r\n                updated = mergeChannel(lhs: previous, rhs: updatedChannel)\r\n            }\r\n            \r\n            if let updated = updated as? TelegramChannel {\r\n                let isMember = updated.participationStatus == .member\r\n                if isMember != wasMember || updated.storiesHidden != wasHidden {\r\n                    _internal_updateChannelMembership(transaction: transaction, channel: updated, isMember: isMember, justJoined: previous == nil || wasHidden == nil)\r\n                }\r\n                // The channel still holds the read state it had as a non-member\r\n                // (NonMemberChannelReadState.swift), and the join may not fetch the dialog.\r\n                if channelJoinNeedsServerReadState(previous: previous, updated: updated) {\r\n                    transaction.setNeedsIncomingReadStateSynchronization(peerId)\r\n                }\r\n            }\r\n        }\r\n        if let updatedCommunity = updated as? TelegramCommunity {\r\n            updated = mergeCommunity(lhs: previous as? TelegramCommunity, rhs: updatedCommunity)\r\n        }\r\n        \r\n        switch peerId.namespace {\r\n            ca",
+      "name": "updatePeersInternal",
+      "startLine": 320
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:326:12:326:73",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "write",
+      "syntax": "updated = TelegramUser.merge(lhs: previous, rhs: updatedUser)",
+      "name": "=",
+      "startLine": 326
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:326:22:326:73",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "TelegramUser.merge(lhs: previous, rhs: updatedUser)",
+      "name": "merge",
+      "startLine": 326
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:334:16:334:50",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "write",
+      "syntax": "wasHidden = previous.storiesHidden",
+      "name": "=",
+      "startLine": 334
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:340:16:342:17",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if isMember != wasMember || updated.storiesHidden != wasHidden",
+      "name": "if",
+      "startLine": 340
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:351:12:351:96",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "write",
+      "syntax": "updated = mergeCommunity(lhs: previous as? TelegramCommunity, rhs: updatedCommunity)",
+      "name": "=",
+      "startLine": 351
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:351:22:351:96",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "mergeCommunity(lhs: previous as? TelegramCommunity, rhs: updatedCommunity)",
+      "name": "mergeCommunity",
+      "startLine": 351
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:357:20:387:21",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if let storiesHidden = updated.storiesHidden, storiesHidden != previous.storiesHidden",
+      "name": "if",
+      "startLine": 357
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:358:24:386:25",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if storiesHidden",
+      "name": "if",
+      "startLine": 358
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:359:28:371:29",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if transaction.storySubscriptionsContains(key: .filtered, peerId: updated.id)",
+      "name": "if",
+      "startLine": 359
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:359:31:359:105",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.storySubscriptionsContains(key: .filtered, peerId: updated.id)",
+      "name": "storySubscriptionsContains",
+      "startLine": 359
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:360:32:360:107#property:peerIds",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "peerIds",
+      "startLine": 360
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:360:32:360:107#property:state",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "state",
+      "startLine": 360
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:360:55:360:107",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "getAllStorySubscriptions",
+      "startLine": 360
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:362:32:362:120",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.replaceAllStorySubscriptions(key: .filtered, state: state, peerIds: peerIds)",
+      "name": "replaceAllStorySubscriptions",
+      "startLine": 362
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:364:32:370:33",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if !transaction.storySubscriptionsContains(key: .hidden, peerId: updated.id)",
+      "name": "if",
+      "startLine": 364
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:364:35:364:108",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "!transaction.storySubscriptionsContains(key: .hidden, peerId: updated.id)",
+      "name": "storySubscriptionsContains",
+      "startLine": 364
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:365:36:365:109#property:peerIds",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "peerIds",
+      "startLine": 365
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:365:36:365:109#property:state",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "state",
+      "startLine": 365
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:365:59:365:109",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "getAllStorySubscriptions",
+      "startLine": 365
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:368:40:368:126",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.replaceAllStorySubscriptions(key: .hidden, state: state, peerIds: peerIds)",
+      "name": "replaceAllStorySubscriptions",
+      "startLine": 368
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:373:28:385:29",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if transaction.storySubscriptionsContains(key: .hidden, peerId: updated.id)",
+      "name": "if",
+      "startLine": 373
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:373:31:373:103",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.storySubscriptionsContains(key: .hidden, peerId: updated.id)",
+      "name": "storySubscriptionsContains",
+      "startLine": 373
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:374:32:374:105#property:peerIds",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "peerIds",
+      "startLine": 374
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:374:32:374:105#property:state",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "state",
+      "startLine": 374
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:374:55:374:105",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.getAllStorySubscriptions(key: .hidden)",
+      "name": "getAllStorySubscriptions",
+      "startLine": 374
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:376:32:376:118",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.replaceAllStorySubscriptions(key: .hidden, state: state, peerIds: peerIds)",
+      "name": "replaceAllStorySubscriptions",
+      "startLine": 376
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:378:32:384:33",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if !transaction.storySubscriptionsContains(key: .filtered, peerId: updated.id)",
+      "name": "if",
+      "startLine": 378
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:378:35:378:110",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "!transaction.storySubscriptionsContains(key: .filtered, peerId: updated.id)",
+      "name": "storySubscriptionsContains",
+      "startLine": 378
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:379:36:379:111#property:peerIds",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "peerIds",
+      "startLine": 379
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:379:36:379:111#property:state",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "binding",
+      "syntax": "var (state, peerIds) = transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "state",
+      "startLine": 379
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:379:59:379:111",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.getAllStorySubscriptions(key: .filtered)",
+      "name": "getAllStorySubscriptions",
+      "startLine": 379
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:382:40:382:128",
+      "unit": "updatePeersCustom",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.replaceAllStorySubscriptions(key: .filtered, state: state, peerIds: peerIds)",
+      "name": "replaceAllStorySubscriptions",
+      "startLine": 382
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:459:29:459:64",
+      "unit": "updatePeerPresences",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "TelegramUserPresence(apiUser: user)",
+      "name": "TelegramUserPresence",
+      "startLine": 459
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:459:8:461:9",
+      "unit": "updatePeerPresences",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "guard let presence = TelegramUserPresence(apiUser: user) else",
+      "name": "guard",
+      "startLine": 459
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:462:8:477:9",
+      "unit": "updatePeerPresences",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "switch presence.status",
+      "name": "switch",
+      "startLine": 462
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:464:12:464:35",
+      "unit": "updatePeerPresences",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "parsedPresences[peerId]",
+      "name": "parsedPresences",
+      "startLine": 464
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:464:12:464:46",
+      "unit": "updatePeerPresences",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "write",
+      "syntax": "parsedPresences[peerId] = presence",
+      "name": "=",
+      "startLine": 464
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:470:16:473:17",
+      "unit": "updatePeerPresences",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if isMin, let _ = transaction.getPeerPresence(peerId: peerId)",
+      "name": "if",
+      "startLine": 470
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:470:34:470:77",
+      "unit": "updatePeerPresences",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.getPeerPresence(peerId: peerId)",
+      "name": "getPeerPresence",
+      "startLine": 470
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:472:20:472:43",
+      "unit": "updatePeerPresences",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "parsedPresences[peerId]",
+      "name": "parsedPresences",
+      "startLine": 472
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:472:20:472:54",
+      "unit": "updatePeerPresences",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "write",
+      "syntax": "parsedPresences[peerId] = presence",
+      "name": "=",
+      "startLine": 472
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:480:4:480:54",
+      "unit": "updatePeerPresences",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "parsedPresences.removeValue(forKey: accountPeerId)",
+      "name": "removeValue",
+      "startLine": 480
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:482:4:487:6",
+      "unit": "updatePeerPresences",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "transaction.updatePeerPresencesInternal(presences: parsedPresences, merge: { previous, updated in\r\n        if let previous = previous as? TelegramUserPresence, let updated = updated as? TelegramUserPresence, previous.lastActivity != updated.lastActivity {\r\n            return TelegramUserPresence(status: updated.status, lastActivity: max(previous.lastActivity, updated.lastActivity))\r\n        }\r\n        return updated\r\n    })",
+      "name": "updatePeerPresencesInternal",
+      "startLine": 482
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:483:8:485:9",
+      "unit": "updatePeerPresences",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "decision",
+      "syntax": "if let previous = previous as? TelegramUserPresence, let updated = updated as? TelegramUserPresence, previous.lastActivity != updated.lastActivity",
+      "name": "if",
+      "startLine": 483
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:484:12:484:127",
+      "unit": "updatePeerPresences",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "return",
+      "syntax": "return TelegramUserPresence(status: updated.status, lastActivity: max(previous.lastActivity, updated.lastActivity))",
+      "name": "return",
+      "startLine": 484
+    },
+    {
+      "stableId": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift:484:19:484:127",
+      "unit": "updatePeerPresences",
+      "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+      "kind": "call",
+      "syntax": "TelegramUserPresence(status: updated.status, lastActivity: max(previous.lastActivity, updated.lastActivity))",
+      "name": "TelegramUserPresence",
+      "startLine": 484
+    }
+  ],
+  "metadata": {
+    "rawFactCount": 405,
+    "rawFactKinds": {
+      "binding": 91,
+      "call": 160,
+      "decision": 97,
+      "parameter": 16,
+      "return": 13,
+      "write": 28
+    },
+    "fieldConcepts": [
+      "min",
+      "contact",
+      "username",
+      "story.hidden",
+      "story.subscription",
+      "presence",
+      "access.hash",
+      "photo",
+      "flags",
+      "bot.info",
+      "display.color",
+      "emoji",
+      "id"
+    ],
+    "generatedAt": "2026-12-24T11:52:37.392234+00:00",
+    "graphCatalog": "telegram-macos/cache/function-flow.duckdb",
+    "graphProvenance": {
+      "id": "1353cd3a888fa1bca277dd8179fbe88f07e361a9e4e857caf84037bde38d8944",
+      "source_revision": "46a3378ec05122a2adddd6ba32e0419f6c770a26",
+      "source_dirty_fingerprint": null,
+      "extractor_commit": "de48409e1825cef9f4881586abb0b59326af4b0c",
+      "extracted_at": "2026-12-24T05:57:52.797Z"
+    },
+    "seededUnits": [
+      {
+        "name": "updatePeers",
+        "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+        "startLine": 142,
+        "endLine": 222
+      },
+      {
+        "name": "TelegramUser.merge(apiUser)",
+        "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+        "startLine": 205,
+        "endLine": 339
+      },
+      {
+        "name": "TelegramUser.merge(telegramUser)",
+        "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/ApiUtils/TelegramUser.swift",
+        "startLine": 341,
+        "endLine": 399
+      },
+      {
+        "name": "_internal_updatePeerIsContact",
+        "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+        "startLine": 224,
+        "endLine": 270
+      },
+      {
+        "name": "updatePeersCustom",
+        "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+        "startLine": 319,
+        "endLine": 454
+      },
+      {
+        "name": "updatePeerPresences",
+        "file": "submodules/telegram-ios/submodules/TelegramCore/Sources/UpdatePeers.swift",
+        "startLine": 456,
+        "endLine": 488
+      }
+    ],
+    "atomVocabulary": {
+      "guard.min_preserves_full": "A minimal incoming user snapshot must not downgrade an existing full/local user record; the existing full data is kept or merged under a min guard.",
+      "guard.skip_equal_usernames": "A deep-equality check on usernames avoids applying/replacing a redundant username value.",
+      "validation.require_identity": "A record update is accepted only when the resulting identity and record type remain present.",
+      "transform.merge_user_snapshot": "Incoming snapshot fields are merged with an existing user record while existing fields remain represented.",
+      "cleanup.omit_undefined_fields": "Undefined/absent optional fields are omitted from the normalized user record.",
+      "conditional.contact_update": "The user's contact signal (isContact/contact flag) branches into a secondary contact-related state update.",
+      "effect.reconcile_story_subscriptions": "Contact/visibility changes trigger reconciliation of hidden/filtered story subscriptions.",
+      "effect.persist_user_record": "The merged/updated user record is persisted into the user/peer store (transaction or reducer state).",
+      "effect.update_presence": "User presence/status data is merged or updated as a separate effect of applying the snapshot."
+    },
+    "bundledProcessModel": true
+  }
+}

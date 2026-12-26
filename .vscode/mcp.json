@@ -1,6 +1,6 @@
 {
   "servers": {
-    "drawio-inspector": {
+    "gkExplorer": {
       "type": "stdio",
       "command": "node",
       "args": ["${workspaceFolder}/src/mcp.mjs"]

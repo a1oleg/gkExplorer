@@ -1,0 +1,710 @@
+{
+  "schema": "graphKoda.processModel.v0",
+  "modelVersion": "0.1.0",
+  "id": "process:user.update:legacy",
+  "processKey": "user.update",
+  "title": "Apply an incoming user/person snapshot update · web legacy",
+  "platform": "web-ts-legacy",
+  "role": "legacy",
+  "summary": "Historical Telegram web/TypeScript implementation of the user-update process.",
+  "triggers": [
+    {
+      "kind": "incoming_api_update",
+      "description": "User snapshot update enters the host's user/peer update path."
+    }
+  ],
+  "states": [
+    {
+      "id": "ContactState",
+      "operations": [
+        "conditional_update",
+        "read"
+      ],
+      "fields": [
+        "contact"
+      ],
+      "evidenceIds": [
+        "src/global/reducers/users.ts:33:19:33:33",
+        "src/global/reducers/users.ts:33:8:33:62",
+        "src/global/reducers/users.ts:35:7:35:21",
+        "src/global/reducers/users.ts:38:8:38:29",
+        "src/global/reducers/users.ts:38:8:38:49",
+        "src/global/reducers/users.ts:40:2:46:4",
+        "src/global/reducers/users.ts:41:8:41:17",
+        "src/global/reducers/users.ts:42:6:42:34",
+        "src/global/reducers/users.ts:44:6:44:35",
+        "src/global/reducers/users.ts:48:38:48:64",
+        "src/global/reducers/users.ts:48:7:48:33",
+        "src/global/reducers/users.ts:50:32:53:4",
+        "src/global/reducers/users.ts:50:32:53:51",
+        "src/global/reducers/users.ts:50:8:50:29",
+        "src/global/reducers/users.ts:50:8:53:51",
+        "src/global/reducers/users.ts:53:21:53:50",
+        "src/global/reducers/users.ts:55:6:55:57",
+        "src/global/reducers/users.ts:57:2:62:4",
+        "src/global/reducers/users.ts:73:6:73:31",
+        "src/global/reducers/users.ts:74:13:74:53",
+        "src/global/reducers/users.ts:74:4:74:53",
+        "src/global/reducers/users.ts:74:4:74:54"
+      ]
+    },
+    {
+      "id": "UserRecord",
+      "operations": [
+        "merge",
+        "read",
+        "validate",
+        "write"
+      ],
+      "fields": [
+        "contact",
+        "id",
+        "min",
+        "type",
+        "username"
+      ],
+      "evidenceIds": [
+        "src/global/reducers/users.ts:147:35:147:45",
+        "src/global/reducers/users.ts:147:6:147:22",
+        "src/global/reducers/users.ts:152:4:152:31",
+        "src/global/reducers/users.ts:155:8:158:3",
+        "src/global/reducers/users.ts:157:4:157:34",
+        "src/global/reducers/users.ts:157:7:157:34",
+        "src/global/reducers/users.ts:160:26:160:42",
+        "src/global/reducers/users.ts:160:7:160:21",
+        "src/global/reducers/users.ts:164:2:164:36",
+        "src/global/reducers/users.ts:164:9:164:35"
+      ]
+    },
+    {
+      "id": "UserStore",
+      "operations": [
+        "write"
+      ],
+      "fields": [],
+      "evidenceIds": [
+        "src/global/reducers/users.ts:143:8:143:31",
+        "src/global/reducers/users.ts:144:8:144:27",
+        "src/global/reducers/users.ts:23:2:29:4",
+        "src/global/reducers/users.ts:66:8:66:31",
+        "src/global/reducers/users.ts:77:2:80:5"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "step:validation.require_identity",
+      "kind": "validation",
+      "label": "A record update is accepted only when the resulting identity and record type remain present",
+      "logicAtom": "validation.require_identity",
+      "evidenceIds": [
+        "src/global/reducers/users.ts:160:26:160:42",
+        "src/global/reducers/users.ts:160:7:160:21"
+      ],
+      "sequence": 1
+    },
+    {
+      "id": "step:guard.min_preserves_full",
+      "kind": "guard",
+      "label": "A minimal incoming user snapshot must not downgrade an existing full/local user record",
+      "logicAtom": "guard.min_preserves_full",
+      "evidenceIds": [
+        "src/global/reducers/users.ts:147:35:147:45",
+        "src/global/reducers/users.ts:147:6:147:22"
+      ],
+      "sequence": 2
+    },
+    {
+      "id": "step:transform.merge_user_snapshot",
+      "kind": "transform",
+      "label": "Incoming snapshot fields are merged with an existing user record while existing fields remain represented",
+      "logicAtom": "transform.merge_user_snapshot",
+      "evidenceIds": [
+        "src/global/reducers/users.ts:155:8:158:3"
+      ],
+      "sequence": 3
+    },
+    {
+      "id": "step:cleanup.omit_undefined_fields",
+      "kind": "transform",
+      "label": "Undefined/absent optional fields are omitted from the normalized user record",
+      "logicAtom": "cleanup.omit_undefined_fields",
+      "evidenceIds": [
+        "src/global/reducers/users.ts:152:4:152:31",
+        "src/global/reducers/users.ts:155:8:158:3",
+        "src/global/reducers/users.ts:157:4:157:34",
+        "src/global/reducers/users.ts:157:7:157:34",
+        "src/global/reducers/users.ts:164:2:164:36",
+        "src/global/reducers/users.ts:164:9:164:35"
+      ],
+      "sequence": 4
+    },
+    {
+      "id": "step:conditional.contact_update",
+      "kind": "effect",
+      "label": "The user's contact signal (isContact/contact flag) branches into a secondary contact-related state update",
+      "logicAtom": "conditional.contact_update",
+      "evidenceIds": [
+        "src/global/reducers/users.ts:33:19:33:33",
+        "src/global/reducers/users.ts:33:8:33:62",
+        "src/global/reducers/users.ts:35:7:35:21",
+        "src/global/reducers/users.ts:38:8:38:29",
+        "src/global/reducers/users.ts:38:8:38:49",
+        "src/global/reducers/users.ts:40:2:46:4",
+        "src/global/reducers/users.ts:41:8:41:17",
+        "src/global/reducers/users.ts:42:6:42:34",
+        "src/global/reducers/users.ts:44:6:44:35",
+        "src/global/reducers/users.ts:48:38:48:64",
+        "src/global/reducers/users.ts:48:7:48:33",
+        "src/global/reducers/users.ts:50:32:53:4",
+        "src/global/reducers/users.ts:50:32:53:51",
+        "src/global/reducers/users.ts:50:8:50:29",
+        "src/global/reducers/users.ts:50:8:53:51",
+        "src/global/reducers/users.ts:53:21:53:50",
+        "src/global/reducers/users.ts:55:6:55:57",
+        "src/global/reducers/users.ts:57:2:62:4",
+        "src/global/reducers/users.ts:73:6:73:31",
+        "src/global/reducers/users.ts:74:13:74:53",
+        "src/global/reducers/users.ts:74:4:74:53",
+        "src/global/reducers/users.ts:74:4:74:54"
+      ],
+      "sequence": 5
+    },
+    {
+      "id": "step:effect.persist_user_record",
+      "kind": "effect",
+      "label": "The merged/updated user record is persisted into the user/peer store (transaction or reducer state)",
+      "logicAtom": "effect.persist_user_record",
+      "evidenceIds": [
+        "src/global/reducers/users.ts:143:8:143:31",
+        "src/global/reducers/users.ts:144:8:144:27",
+        "src/global/reducers/users.ts:23:2:29:4",
+        "src/global/reducers/users.ts:66:8:66:31",
+        "src/global/reducers/users.ts:77:2:80:5"
+      ],
+      "sequence": 6
+    }
+  ],
+  "logicAtoms": [
+    {
+      "id": "validation.require_identity",
+      "group": "validation",
+      "description": "A record update is accepted only when the resulting identity and record type remain present.",
+      "evidenceIds": [
+        "src/global/reducers/users.ts:160:26:160:42",
+        "src/global/reducers/users.ts:160:7:160:21"
+      ],
+      "evidenceCount": 2,
+      "details": {
+        "units": [
+          "getUpdatedUser"
+        ]
+      }
+    },
+    {
+      "id": "guard.min_preserves_full",
+      "group": "guard",
+      "description": "A minimal incoming user snapshot must not downgrade an existing full/local user record; the existing full data is kept or merged under a min guard.",
+      "evidenceIds": [
+        "src/global/reducers/users.ts:147:35:147:45",
+        "src/global/reducers/users.ts:147:6:147:22"
+      ],
+      "evidenceCount": 2,
+      "details": {
+        "units": [
+          "getUpdatedUser"
+        ]
+      }
+    },
+    {
+      "id": "transform.merge_user_snapshot",
+      "group": "transform",
+      "description": "Incoming snapshot fields are merged with an existing user record while existing fields remain represented.",
+      "evidenceIds": [
+        "src/global/reducers/users.ts:155:8:158:3"
+      ],
+      "evidenceCount": 1,
+      "details": {
+        "units": [
+          "getUpdatedUser"
+        ]
+      }
+    },
+    {
+      "id": "cleanup.omit_undefined_fields",
+      "group": "transform",
+      "description": "Undefined/absent optional fields are omitted from the normalized user record.",
+      "evidenceIds": [
+        "src/global/reducers/users.ts:152:4:152:31",
+        "src/global/reducers/users.ts:155:8:158:3",
+        "src/global/reducers/users.ts:157:4:157:34",
+        "src/global/reducers/users.ts:157:7:157:34",
+        "src/global/reducers/users.ts:164:2:164:36",
+        "src/global/reducers/users.ts:164:9:164:35"
+      ],
+      "evidenceCount": 6,
+      "details": {
+        "units": [
+          "getUpdatedUser"
+        ]
+      }
+    },
+    {
+      "id": "conditional.contact_update",
+      "group": "cascade",
+      "description": "The user's contact signal (isContact/contact flag) branches into a secondary contact-related state update.",
+      "evidenceIds": [
+        "src/global/reducers/users.ts:33:19:33:33",
+        "src/global/reducers/users.ts:33:8:33:62",
+        "src/global/reducers/users.ts:35:7:35:21",
+        "src/global/reducers/users.ts:38:8:38:29",
+        "src/global/reducers/users.ts:38:8:38:49",
+        "src/global/reducers/users.ts:40:2:46:4",
+        "src/global/reducers/users.ts:41:8:41:17",
+        "src/global/reducers/users.ts:42:6:42:34",
+        "src/global/reducers/users.ts:44:6:44:35",
+        "src/global/reducers/users.ts:48:38:48:64",
+        "src/global/reducers/users.ts:48:7:48:33",
+        "src/global/reducers/users.ts:50:32:53:4",
+        "src/global/reducers/users.ts:50:32:53:51",
+        "src/global/reducers/users.ts:50:8:50:29",
+        "src/global/reducers/users.ts:50:8:53:51",
+        "src/global/reducers/users.ts:53:21:53:50",
+        "src/global/reducers/users.ts:55:6:55:57",
+        "src/global/reducers/users.ts:57:2:62:4",
+        "src/global/reducers/users.ts:73:6:73:31",
+        "src/global/reducers/users.ts:74:13:74:53",
+        "src/global/reducers/users.ts:74:4:74:53",
+        "src/global/reducers/users.ts:74:4:74:54"
+      ],
+      "evidenceCount": 22,
+      "details": {
+        "units": [
+          "updateContactList",
+          "updateUser"
+        ]
+      }
+    },
+    {
+      "id": "effect.persist_user_record",
+      "group": "effect",
+      "description": "The merged/updated user record is persisted into the user/peer store (transaction or reducer state).",
+      "evidenceIds": [
+        "src/global/reducers/users.ts:143:8:143:31",
+        "src/global/reducers/users.ts:144:8:144:27",
+        "src/global/reducers/users.ts:23:2:29:4",
+        "src/global/reducers/users.ts:66:8:66:31",
+        "src/global/reducers/users.ts:77:2:80:5"
+      ],
+      "evidenceCount": 5,
+      "details": {
+        "units": [
+          "getUpdatedUser",
+          "replaceUsers",
+          "updateUser"
+        ]
+      }
+    }
+  ],
+  "extensions": [],
+  "evidence": [
+    {
+      "stableId": "src/global/reducers/users.ts:23:2:29:4",
+      "unit": "replaceUsers",
+      "file": "src/global/reducers/users.ts",
+      "kind": "return",
+      "syntax": "return {\n    ...global,\n    users: {\n      ...global.users,\n      byId: newById,\n    },\n  };",
+      "name": "Return",
+      "startLine": 23
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:33:19:33:33",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "write",
+      "syntax": "contactUserIds",
+      "name": "contactUserIds",
+      "startLine": 33
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:33:8:33:62",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "write",
+      "syntax": "{ userIds: contactUserIds } = global.contactList || {}",
+      "name": "{ userIds: contactUserIds }",
+      "startLine": 33
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:35:7:35:21",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "decision",
+      "syntax": "contactUserIds",
+      "name": "contactUserIds",
+      "startLine": 35
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:38:8:38:29",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "write",
+      "syntax": "removedContactUserIds",
+      "name": "removedContactUserIds",
+      "startLine": 38
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:38:8:38:49",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "write",
+      "syntax": "removedContactUserIds = new Set<string>()",
+      "name": "removedContactUserIds",
+      "startLine": 38
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:40:2:46:4",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "call",
+      "syntax": "updatedUsers.forEach(({ id, isContact }) => {\n    if (isContact) {\n      addedContactUserIds.push(id);\n    } else {\n      removedContactUserIds.add(id);\n    }\n  })",
+      "name": "updatedUsers.forEach",
+      "startLine": 40
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:41:8:41:17",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "decision",
+      "syntax": "isContact",
+      "name": "isContact",
+      "startLine": 41
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:42:6:42:34",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "call",
+      "syntax": "addedContactUserIds.push(id)",
+      "name": "addedContactUserIds.push",
+      "startLine": 42
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:44:6:44:35",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "call",
+      "syntax": "removedContactUserIds.add(id)",
+      "name": "removedContactUserIds.add",
+      "startLine": 44
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:48:38:48:64",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "decision",
+      "syntax": "removedContactUserIds.size",
+      "name": "!removedContactUserIds.size",
+      "startLine": 48
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:48:7:48:33",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "decision",
+      "syntax": "addedContactUserIds.length",
+      "name": "!addedContactUserIds.length",
+      "startLine": 48
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:50:32:53:4",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "call",
+      "syntax": "unique([\n    ...addedContactUserIds,\n    ...contactUserIds,\n  ])",
+      "name": "unique",
+      "startLine": 50
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:50:32:53:51",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "call",
+      "syntax": "unique([\n    ...addedContactUserIds,\n    ...contactUserIds,\n  ]).filter((id) => !removedContactUserIds.has(id))",
+      "name": "unique([\n    ...addedContactUserIds,\n    ...contactUserIds,\n  ]).filter",
+      "startLine": 50
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:50:8:50:29",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "write",
+      "syntax": "updatedContactUserIds",
+      "name": "updatedContactUserIds",
+      "startLine": 50
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:50:8:53:51",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "write",
+      "syntax": "updatedContactUserIds = unique([\n    ...addedContactUserIds,\n    ...contactUserIds,\n  ]).filter((id) => !removedContactUserIds.has(id))",
+      "name": "updatedContactUserIds",
+      "startLine": 50
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:53:21:53:50",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "call",
+      "syntax": "removedContactUserIds.has(id)",
+      "name": "removedContactUserIds.has",
+      "startLine": 53
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:55:6:55:57",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "call",
+      "syntax": "areDeepEqual(contactUserIds, updatedContactUserIds)",
+      "name": "areDeepEqual",
+      "startLine": 55
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:57:2:62:4",
+      "unit": "updateContactList",
+      "file": "src/global/reducers/users.ts",
+      "kind": "return",
+      "syntax": "return {\n    ...global,\n    contactList: {\n      userIds: updatedContactUserIds,\n    },\n  };",
+      "name": "Return",
+      "startLine": 57
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:66:8:66:31",
+      "unit": "updateUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "write",
+      "syntax": "{ byId } = global.users",
+      "name": "{ byId }",
+      "startLine": 66
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:73:6:73:31",
+      "unit": "updateUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "decision",
+      "syntax": "'isContact' in userUpdate",
+      "name": "in",
+      "startLine": 73
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:74:13:74:53",
+      "unit": "updateUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "call",
+      "syntax": "updateContactList(global, [updatedUser])",
+      "name": "updateContactList",
+      "startLine": 74
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:74:4:74:53",
+      "unit": "updateUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "write",
+      "syntax": "global = updateContactList(global, [updatedUser])",
+      "name": "global",
+      "startLine": 74
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:74:4:74:54",
+      "unit": "updateUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "write",
+      "syntax": "global = updateContactList(global, [updatedUser]);",
+      "name": "action",
+      "startLine": 74
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:77:2:80:5",
+      "unit": "updateUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "return",
+      "syntax": "return replaceUsers(global, {\n    ...byId,\n    [userId]: updatedUser,\n  });",
+      "name": "Return",
+      "startLine": 77
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:143:8:143:31",
+      "unit": "getUpdatedUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "write",
+      "syntax": "{ byId } = global.users",
+      "name": "{ byId }",
+      "startLine": 143
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:144:8:144:27",
+      "unit": "getUpdatedUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "write",
+      "syntax": "user = byId[userId]",
+      "name": "user",
+      "startLine": 144
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:147:35:147:45",
+      "unit": "getUpdatedUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "decision",
+      "syntax": "user.isMin",
+      "name": "!user.isMin",
+      "startLine": 147
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:147:6:147:22",
+      "unit": "getUpdatedUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "decision",
+      "syntax": "userUpdate.isMin",
+      "name": "condition",
+      "startLine": 147
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:152:4:152:31",
+      "unit": "getUpdatedUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "call",
+      "syntax": "omitProps.push('usernames')",
+      "name": "omitProps.push",
+      "startLine": 152
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:155:8:158:3",
+      "unit": "getUpdatedUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "write",
+      "syntax": "updatedUser: ApiUser = {\n    ...user,\n    ...omit(userUpdate, omitProps),\n  }",
+      "name": "updatedUser",
+      "startLine": 155
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:157:4:157:34",
+      "unit": "getUpdatedUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "write",
+      "syntax": "...omit(userUpdate, omitProps)",
+      "name": "spread 2Value",
+      "startLine": 157
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:157:7:157:34",
+      "unit": "getUpdatedUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "call",
+      "syntax": "omit(userUpdate, omitProps)",
+      "name": "omit",
+      "startLine": 157
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:160:26:160:42",
+      "unit": "getUpdatedUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "decision",
+      "syntax": "updatedUser.type",
+      "name": "!updatedUser.type",
+      "startLine": 160
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:160:7:160:21",
+      "unit": "getUpdatedUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "decision",
+      "syntax": "updatedUser.id",
+      "name": "!updatedUser.id",
+      "startLine": 160
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:164:2:164:36",
+      "unit": "getUpdatedUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "return",
+      "syntax": "return omitUndefined(updatedUser);",
+      "name": "Return",
+      "startLine": 164
+    },
+    {
+      "stableId": "src/global/reducers/users.ts:164:9:164:35",
+      "unit": "getUpdatedUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "call",
+      "syntax": "omitUndefined(updatedUser)",
+      "name": "omitUndefined",
+      "startLine": 164
+    }
+  ],
+  "metadata": {
+    "rawFactCount": 80,
+    "rawFactKinds": {
+      "binding": 4,
+      "call": 14,
+      "decision": 11,
+      "parameter": 22,
+      "return": 10,
+      "write": 19
+    },
+    "fieldConcepts": [
+      "min",
+      "contact",
+      "username",
+      "id",
+      "type"
+    ],
+    "generatedAt": "2026-12-24T11:52:42.352744+00:00",
+    "graphCatalog": "cache/function-flow.duckdb",
+    "graphProvenance": {
+      "id": "8e3ebb54f2e4bfa46a4048aeff6fa62cd4032332518ad3e70bb54d77e2b60448",
+      "source_revision": "28ffcf710b15571e5a2f7bb3bdce3fc90fc8ec80",
+      "source_dirty_fingerprint": null,
+      "extractor_commit": "8b7ca681c941bf5d8d1e52002636217ad35eca7d",
+      "extracted_at": "2026-12-21T10:53:07.698Z"
+    },
+    "seededUnits": [
+      {
+        "name": "updateUser",
+        "file": "src/global/reducers/users.ts",
+        "startLine": 65,
+        "endLine": 81
+      },
+      {
+        "name": "getUpdatedUser",
+        "file": "src/global/reducers/users.ts",
+        "startLine": 142,
+        "endLine": 165
+      },
+      {
+        "name": "updateContactList",
+        "file": "src/global/reducers/users.ts",
+        "startLine": 32,
+        "endLine": 63
+      },
+      {
+        "name": "replaceUsers",
+        "file": "src/global/reducers/users.ts",
+        "startLine": 22,
+        "endLine": 30
+      }
+    ],
+    "atomVocabulary": {
+      "guard.min_preserves_full": "A minimal incoming user snapshot must not downgrade an existing full/local user record; the existing full data is kept or merged under a min guard.",
+      "guard.skip_equal_usernames": "A deep-equality check on usernames avoids applying/replacing a redundant username value.",
+      "validation.require_identity": "A record update is accepted only when the resulting identity and record type remain present.",
+      "transform.merge_user_snapshot": "Incoming snapshot fields are merged with an existing user record while existing fields remain represented.",
+      "cleanup.omit_undefined_fields": "Undefined/absent optional fields are omitted from the normalized user record.",
+      "conditional.contact_update": "The user's contact signal (isContact/contact flag) branches into a secondary contact-related state update.",
+      "effect.reconcile_story_subscriptions": "Contact/visibility changes trigger reconciliation of hidden/filtered story subscriptions.",
+      "effect.persist_user_record": "The merged/updated user record is persisted into the user/peer store (transaction or reducer state).",
+      "effect.update_presence": "User presence/status data is merged or updated as a separate effect of applying the snapshot."
+    },
+    "bundledProcessModel": true
+  }
+}

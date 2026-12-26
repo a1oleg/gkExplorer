@@ -11,11 +11,12 @@ try {
       selectors: { type: 'string' }, region: { type: 'string' },
       includeContours: { type: 'boolean', default: false },
       page: { type: 'string' }, limit: { type: 'string' }, padding: { type: 'string' },
+      ruleIds: { type: 'string' }, profile: { type: 'string' }, options: { type: 'string' },
     },
   });
   const operation = operations[positionals[0]];
   if (!operation || !values.file) {
-    throw new Error('Usage: node src/cli.mjs inspect_element|inspect_elements|inspect_region|compare_geometry --file PATH [--mode rendered] [--stableId ID | --cellId ID | --selectors JSON]');
+    throw new Error('Usage: node src/cli.mjs inspect_element|inspect_elements|inspect_region|inspect_model|validate_geometry|validate_diagram|compare_geometry --file PATH [--mode rendered] [--stableId ID | --cellId ID | --selectors JSON] [--ruleIds a,b] [--profile core] [--options JSON]');
   }
   for (const key of ['page', 'limit', 'padding']) if (values[key] !== undefined) {
     values[key] = Number(values[key]);
@@ -24,6 +25,10 @@ try {
   for (const key of ['selectors', 'region']) if (values[key] !== undefined) {
     try { values[key] = JSON.parse(values[key]); }
     catch { throw new Error(`Invalid JSON in --${key}`); }
+  }
+  if (values.options !== undefined) {
+    try { values.options = JSON.parse(values.options); }
+    catch { throw new Error('Invalid JSON in --options'); }
   }
   console.log(JSON.stringify(await operation(values), null, 2));
 } catch (error) {

@@ -4,7 +4,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import * as z from 'zod/v4';
 import { operations } from './inspector.mjs';
 
-const server = new McpServer({ name: 'drawio-inspector', version: '0.2.0' });
+const server = new McpServer({ name: 'gkExplorer', version: '0.3.0' });
 const selector = z.object({ stableId: z.string().optional(), cellId: z.string().optional() });
 const common = {
   file: z.string(),
@@ -30,6 +30,25 @@ const definitions = {
       stableId: z.string().optional(), cellId: z.string().optional(),
       region: z.object({ x: z.number(), y: z.number(), width: z.number().min(0), height: z.number().min(0) }).optional(),
       padding: z.number().min(0).max(10000).default(40),
+    },
+  },
+  inspect_model: {
+    description: 'Read the portable DiagramModel: normalized cells, relationships, XML and rendered geometry evidence.',
+    inputSchema: { ...common, stableId: z.string().optional(), cellId: z.string().optional() },
+  },
+  validate_geometry: {
+    description: 'Run the portable geometry rules over DiagramModel and return deterministic findings.',
+    inputSchema: { ...common, selectors: z.array(selector).min(1).max(200).optional(), stableId: z.string().optional(), cellId: z.string().optional() },
+  },
+  validate_diagram: {
+    description: 'Run deterministic declarative rules over DiagramModel. ruleIds and options select profiles, position constraints, row groups and corridor checks.',
+    inputSchema: {
+      ...common,
+      selectors: z.array(selector).min(1).max(200).optional(),
+      stableId: z.string().optional(), cellId: z.string().optional(),
+      ruleIds: z.array(z.string()).optional(),
+      profile: z.string().default('core'),
+      options: z.record(z.string(), z.unknown()).optional(),
     },
   },
   compare_geometry: {

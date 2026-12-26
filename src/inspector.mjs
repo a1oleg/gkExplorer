@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto';
 import { parseDiagram, MAX_BYTES } from './xml.mjs';
 import { renderDiagram, resolveViewer } from './render.mjs';
 import { overlaps, distance } from './geometry.mjs';
+import { buildDiagramModel, serializeDiagramModel } from './model.mjs';
+import { runRules, GEOMETRY_RULE_IDS } from './rules.mjs';
 
 const cache = new Map();
 
@@ -146,9 +148,87 @@ export async function compareGeometry(args) {
   return { ...head(diagram), total: changes.length, truncated: changes.length > limit, changes: changes.slice(0, limit) };
 }
 
+function ruleScope(diagram, args) {
+  return selectorList(args, false).length
+    ? new Set(selectMany(diagram, args).cells.map(cell => cell.id))
+    : null;
+}
+
+function toolOptions(value) {
+  if (value === undefined || value === null) return {};
+  if (typeof value === 'string') return JSON.parse(value);
+  if (typeof value !== 'object' || Array.isArray(value)) throw new Error('options must be an object');
+  return value;
+}
+
+export async function validateGeometry(args) {
+  const diagram = await loadDiagram(args.file, args);
+  const scope = ruleScope(diagram, args);
+  const model = buildDiagramModel(diagram);
+  const result = runRules(model, { ruleIds: GEOMETRY_RULE_IDS, scope });
+  const limit = args.limit || 100;
+  return {
+    ...head(diagram),
+    checkedEdges: result.stats.checkedEdges,
+    checkedSegments: result.stats.checkedSegments,
+    checkedVertices: result.stats.checkedVertices,
+    totalFindings: result.findings.length,
+    truncated: result.findings.length > limit,
+    findings: result.findings.slice(0, limit),
+    limitations: [
+      'Sampled contours have finite precision. Terminal contact has 1px tolerance. SVG transforms/clipping/holes are not resolved.',
+      'Frames/groups are not solid obstacles. No application-specific port-sharing, family-axis or clearance rules are assumed.',
+      'XML-only mode does not prove route safety.',
+    ],
+  };
+}
+
+export async function inspectModel(args) {
+  const diagram = await loadDiagram(args.file, args);
+  const model = buildDiagramModel(diagram);
+  return serializeDiagramModel(model, {
+    limit: args.limit || 100,
+    stableId: args.stableId,
+    cellId: args.cellId,
+  });
+}
+
+export async function validateDiagram(args) {
+  const diagram = await loadDiagram(args.file, args);
+  const scope = ruleScope(diagram, args);
+  const model = buildDiagramModel(diagram);
+  const ruleIds = typeof args.ruleIds === 'string'
+    ? args.ruleIds.split(',').map(value => value.trim()).filter(Boolean)
+    : args.ruleIds;
+  const options = toolOptions(args.options);
+  const profile = args.profile || 'core';
+  const result = runRules(model, { ruleIds, options, scope, profile });
+  const limit = args.limit || 100;
+  return {
+    ...head(diagram),
+    schemaVersion: model.schemaVersion,
+    profile,
+    appliedRules: result.appliedRules,
+    checkedEdges: result.stats.checkedEdges,
+    checkedSegments: result.stats.checkedSegments,
+    checkedVertices: result.stats.checkedVertices,
+    totalFindings: result.findings.length,
+    truncated: result.findings.length > limit,
+    findings: result.findings.slice(0, limit),
+    limitations: [
+      'Findings are deterministic checks over DiagramModel; unknown geometry is reported as unknown, not success.',
+      'Geometry rules depend on sampled contours and rendered mode; XML-only route checks remain unresolved.',
+      'Position/row/corridor rules use the constraints/options supplied by the caller profile.',
+    ],
+  };
+}
+
 export const operations = {
   inspect_element: inspectElement,
   inspect_elements: inspectElements,
   inspect_region: inspectRegion,
+  inspect_model: inspectModel,
+  validate_geometry: validateGeometry,
+  validate_diagram: validateDiagram,
   compare_geometry: compareGeometry,
 };

@@ -1,10 +1,75 @@
-# drawio-inspector
+# gkExplorer
+
+gkExplorer is the renamed `drawio-inspector` repository. It contains:
+
+- a read-only draw.io coordinate explorer with a JavaScript API, CLI and stdio
+  MCP server;
+- the relocated graphKoda VS Code extension, now focused on process diagrams;
+- two source-backed Telegram `userUpdate` process diagrams generated from
+  ProcessModel v0 logic.
+
+## VS Code extension
+
+The extension lives in [`extension/`](extension/) and is packaged as
+`local.gk-explorer`. Its sidebar exposes **only two buttons**:
+
+- **Нарисовать userUpdate — macOS** — macOS/Swift reference process;
+- **Нарисовать userUpdate — TS** — Telegram web/TypeScript legacy process.
+
+Each click builds a real editable draw.io file in the active gkExplorer workspace
+and opens it with the Draw.io extension:
+
+- [`diagrams/userUpdate-macos.drawio`](diagrams/userUpdate-macos.drawio)
+- [`diagrams/userUpdate-ts.drawio`](diagrams/userUpdate-ts.drawio)
+
+The old sidebar buttons (Fisher-Yates, project function list, runtime analysis,
+stub app, helpers segment and refresh) were removed from the view. Legacy helper
+modules remain in `extension/` for compatibility with graphKoda checkouts, but
+they are not exposed in the sidebar.
+
+```powershell
+npm run extension:test
+npm run extension:package
+npm run diagrams:user-update
+```
+
+The extension reads the actual ProcessModel v0 JSON bundled in
+`extension/processes/`; it does not re-extract source code when drawing. The
+diagrams show the normalized states, ordered logic steps and alignment status:
+`CORE`, `macOS ONLY`, `TS ONLY`, plus the Jaccard score and evidence counts.
+
+## Telegram userUpdate process diagrams
+
+Both diagrams come from the logic-only alignment pilot:
+
+- macOS/Swift reference: 6 logic atoms, 5 state slots;
+- Telegram TS legacy: 6 logic atoms, 3 state slots;
+- shared core, present on both sides: 4 atoms;
+- reference-only: story subscription reconciliation and presence update;
+- legacy-only: identity validation and undefined-field cleanup;
+- all-atoms Jaccard 0.5, required-core coverage 100% / 100%.
+
+The shared atoms are `guard.min_preserves_full`,
+`transform.merge_user_snapshot`, `conditional.contact_update` and
+`effect.persist_user_record`. Alignment reads only those semantic atom ids;
+function names, file names and AST labels do not enter the score.
+
+The committed diagrams are validated through gkExplorer's own draw.io engine:
+both have 6 orthogonal flow edges, zero findings for the full core rule set in
+rendered mode, and only engine-generated routes reported by `compare_geometry`.
+
+```powershell
+node src/cli.mjs validate_diagram --file diagrams/userUpdate-macos.drawio --mode rendered
+node src/cli.mjs validate_diagram --file diagrams/userUpdate-ts.drawio --mode rendered
+```
+
+## Draw.io inspector
 
 A thin, read-only coordinate explorer for draw.io diagrams. It exposes stored and
 draw.io-runtime geometry through a JavaScript API, CLI and stdio MCP server. It
 does not read screenshots, classify collisions or prescribe layout fixes.
 
-## Why
+### Why
 
 A layout pipeline can leave most placement and routing to draw.io, then inspect
 the result without paying for pixel-based image analysis:
@@ -25,7 +90,7 @@ the orchestrating pipeline.
 Every response states `inspectionBasis.kind: "coordinates"`, the coordinate
 source, and `screenshotsUsed: false`.
 
-## Coordinate sources
+### Coordinate sources
 
 - `xml` reads stored `mxGeometry`, including nested parents, relative vertices,
   offsets and explicit waypoints. It is fast and needs no browser. XML waypoints
@@ -59,15 +124,17 @@ Alternatively set `DRAWIO_VIEWER_PATH` to its absolute path. Set
 ```json
 {
   "mcpServers": {
-    "drawio-inspector": {
+    "gkExplorer": {
       "command": "node",
-      "args": ["C:/GitHub/drawio-inspector/src/mcp.mjs"]
+      "args": ["C:/GitHub/gkExplorer/src/mcp.mjs"]
     }
   }
 }
 ```
 
-The included `.vscode/mcp.json` is an equivalent workspace example.
+The included `.vscode/mcp.json` is an equivalent workspace example. Legacy
+`drawio-inspector`/`drawio-inspector-mcp` bin aliases remain available alongside
+the new `gk-explorer` names.
 
 ### Tools
 
@@ -77,6 +144,10 @@ The included `.vscode/mcp.json` is an equivalent workspace example.
   selectors and returns one deduplicated bounded result.
 - `inspect_region` discovers cells intersecting either an explicit
   `{x,y,width,height}` rectangle or a padded rectangle around supplied selectors.
+- `inspect_model` returns the portable `diagram-model/v1` representation.
+- `validate_geometry` runs the portable geometry rule set over DiagramModel.
+- `validate_diagram` runs the full declarative rule registry with optional
+  `ruleIds`, `profile` and `options`.
 - `compare_geometry` compares stored and runtime geometry for an optional bounded
   set; without selectors it compares the page.
 
@@ -124,10 +195,29 @@ consumer's validation profile.
 node src/cli.mjs inspect_element --file C:/diagrams/example.drawio --cellId n6
 node src/cli.mjs inspect_elements --file C:/diagrams/example.drawio --mode rendered --selectors '[{"cellId":"e10"},{"cellId":"n6"}]'
 node src/cli.mjs inspect_region --file C:/diagrams/example.drawio --region '{"x":100,"y":50,"width":500,"height":300}'
+node src/cli.mjs inspect_model --file C:/diagrams/example.drawio --limit 100
+node src/cli.mjs validate_geometry --file C:/diagrams/example.drawio --mode rendered
+node src/cli.mjs validate_diagram --file C:/diagrams/example.drawio --mode rendered --ruleIds edge-crosses-node --options "{\"rowGroups\":[]}"
 node src/cli.mjs compare_geometry --file C:/diagrams/example.drawio --cellId e10
 ```
 
 All commands print JSON.
+
+## Diagram Model and Rules
+
+`src/model.mjs` normalizes XML and rendered evidence into `diagram-model/v1`.
+Rules consume this model and never parse XML themselves. `src/rules.mjs` is the
+executable rule registry: each rule has an id, severity, check and evidence.
+`validate_diagram` accepts `ruleIds` and per-profile `options`; a finding carries
+`rule`, `ruleId`, `severity`, participants and evidence.
+
+Portable rules include geometry checks (`route-unresolved`,
+`non-orthogonal-segment`, `edge-crosses-node`, `text-outside-bounds`), parser
+facts (`missing-terminal`, `edge-relative-child-requires-engine`), declarative
+`position-constraint`, `group-children-in-row`, `edge-center-gap` and
+`route-over-free-horizontal-corridors`. Position/row/corridor rules are driven
+by profile options, so project-specific expectations stay data while the rule
+implementation stays shared.
 
 ## Accuracy and limits
 
@@ -143,11 +233,19 @@ invalid coordinates, duplicate IDs, missing parents and parent cycles fail
 explicitly. Runtime geometry is cached by content hash, page and viewer mtime,
 with at most three entries per process.
 
+This is a geometry inspector, not a proof of diagram correctness. It does not
+infer execution semantics, family axes, permitted port sharing or
+project-specific clearances. Those policies should become explicit validation
+profiles, not name heuristics. Frame/group rectangles are not treated as solid
+obstacles.
+
 ## Verification
 
 `npm test` covers compressed and uncompressed pages, nested and relative
 coordinates, invalid documents, bounded batch and region queries, runtime routes,
-contours, XML/runtime comparison and a real MCP stdio client session. The
-rendered test requires the local viewer and Chrome described above.
+contours, XML/runtime comparison, the MCP stdio client, the Portable DiagramModel
+rules and the committed userUpdate process diagrams. `npm run extension:test`
+covers the two-button manifest, Loom-independent ProcessModel rendering,
+deterministic draw.io output and the absence of the old sidebar buttons.
 
-No project diagrams, credentials, editor profile or browser cache are committed.
+No credentials, editor profile or browser cache are committed.

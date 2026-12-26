@@ -1,0 +1,102 @@
+{
+  "schema": "graphKoda.processAlignment.v0",
+  "generatedAt": "2026-12-24T11:52:42.352744+00:00",
+  "processKey": "user.update",
+  "comparisonBasis": "logic-atoms-only",
+  "nameBasedSignalsUsed": [],
+  "reference": {
+    "id": "process:user.update:reference",
+    "platform": "macos-swift",
+    "role": "reference",
+    "atomCount": 6
+  },
+  "legacy": {
+    "id": "process:user.update:legacy",
+    "platform": "web-ts-legacy",
+    "role": "legacy",
+    "atomCount": 6
+  },
+  "scores": {
+    "allAtomsJaccard": 0.5,
+    "referenceAtomsCoveredByLegacy": 0.6667,
+    "legacyAtomsPresentInReference": 0.6667
+  },
+  "sharedAtoms": [
+    "conditional.contact_update",
+    "effect.persist_user_record",
+    "guard.min_preserves_full",
+    "transform.merge_user_snapshot"
+  ],
+  "referenceOnlyAtoms": [
+    "effect.reconcile_story_subscriptions",
+    "effect.update_presence"
+  ],
+  "legacyOnlyAtoms": [
+    "cleanup.omit_undefined_fields",
+    "validation.require_identity"
+  ],
+  "requiredCore": {
+    "atoms": [
+      "conditional.contact_update",
+      "effect.persist_user_record",
+      "guard.min_preserves_full",
+      "transform.merge_user_snapshot"
+    ],
+    "referenceCoverage": 1.0,
+    "legacyCoverage": 1.0,
+    "missingInReference": [],
+    "missingInLegacy": [],
+    "converged": true
+  },
+  "perAtom": [
+    {
+      "id": "cleanup.omit_undefined_fields",
+      "inReference": false,
+      "inLegacy": true,
+      "status": "legacy-only"
+    },
+    {
+      "id": "conditional.contact_update",
+      "inReference": true,
+      "inLegacy": true,
+      "status": "shared"
+    },
+    {
+      "id": "effect.persist_user_record",
+      "inReference": true,
+      "inLegacy": true,
+      "status": "shared"
+    },
+    {
+      "id": "effect.reconcile_story_subscriptions",
+      "inReference": true,
+      "inLegacy": false,
+      "status": "reference-only"
+    },
+    {
+      "id": "effect.update_presence",
+      "inReference": true,
+      "inLegacy": false,
+      "status": "reference-only"
+    },
+    {
+      "id": "guard.min_preserves_full",
+      "inReference": true,
+      "inLegacy": true,
+      "status": "shared"
+    },
+    {
+      "id": "transform.merge_user_snapshot",
+      "inReference": true,
+      "inLegacy": true,
+      "status": "shared"
+    },
+    {
+      "id": "validation.require_identity",
+      "inReference": false,
+      "inLegacy": true,
+      "status": "legacy-only"
+    }
+  ],
+  "conclusion": "Core logic converged on semantic atoms; differences are explicit platform extensions/implementation-specific guards."
+}
