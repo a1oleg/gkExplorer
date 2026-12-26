@@ -40,18 +40,21 @@ test('bundled ProcessModels are the real user.update logic models', () => {
   ]);
   assert.equal(macos.alignment.requiredCore.converged, true);
   assert.deepEqual(macos.alignment.referenceOnlyAtoms.sort(), ['effect.reconcile_story_subscriptions', 'effect.update_presence']);
-  assert.deepEqual(ts.alignment.legacyOnlyAtoms.sort(), ['cleanup.omit_undefined_fields', 'validation.require_identity']);
+  assert.deepEqual(ts.alignment.legacyOnlyAtoms.sort(), [
+    'cleanup.omit_undefined_fields', 'guard.skip_equal_usernames', 'validation.require_identity',
+  ]);
 });
 
 test('both buttons produce well-formed, distinct process diagrams with aligned core atoms', () => {
   for (const side of ['macos', 'ts']) {
     const diagram = buildUserUpdateDiagram(extensionPath, side);
+    const bundle = loadUserUpdateBundle(extensionPath, side);
     const document = new DOMParser({ onError: message => { throw new Error(message); } }).parseFromString(diagram.xml, 'text/xml');
     const cells = [...document.getElementsByTagName('mxCell')];
     const ids = new Set(cells.map(cell => cell.getAttribute('id')));
     assert.equal(ids.size, cells.length);
     const edges = cells.filter(cell => cell.getAttribute('edge') === '1');
-    assert.equal(edges.length, 6);
+    assert.equal(edges.length, bundle.model.steps.length);
     for (const edge of edges) {
       assert(ids.has(edge.getAttribute('source')));
       assert(ids.has(edge.getAttribute('target')));
@@ -65,7 +68,7 @@ test('both buttons produce well-formed, distinct process diagrams with aligned c
       : ':step:1:validation.require_identity')));
     assert(stableIds.some(id => id.endsWith(':state:UserRecord')));
     assert(diagram.xml.includes('CORE'));
-    assert(diagram.xml.includes('Jaccard 0.5'));
+    assert(diagram.xml.includes(`Jaccard ${bundle.alignment.scores.allAtomsJaccard}`));
   }
   const macos = buildUserUpdateDiagram(extensionPath, 'macos');
   const ts = buildUserUpdateDiagram(extensionPath, 'ts');

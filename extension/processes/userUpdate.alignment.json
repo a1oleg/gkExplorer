@@ -1,6 +1,6 @@
 {
   "schema": "graphKoda.processAlignment.v0",
-  "generatedAt": "2026-12-24T11:52:42.352744+00:00",
+  "generatedAt": "2026-12-26T07:54:12.971199+00:00",
   "processKey": "user.update",
   "comparisonBasis": "logic-atoms-only",
   "nameBasedSignalsUsed": [],
@@ -14,12 +14,12 @@
     "id": "process:user.update:legacy",
     "platform": "web-ts-legacy",
     "role": "legacy",
-    "atomCount": 6
+    "atomCount": 7
   },
   "scores": {
-    "allAtomsJaccard": 0.5,
+    "allAtomsJaccard": 0.4444,
     "referenceAtomsCoveredByLegacy": 0.6667,
-    "legacyAtomsPresentInReference": 0.6667
+    "legacyAtomsPresentInReference": 0.5714
   },
   "sharedAtoms": [
     "conditional.contact_update",
@@ -33,6 +33,7 @@
   ],
   "legacyOnlyAtoms": [
     "cleanup.omit_undefined_fields",
+    "guard.skip_equal_usernames",
     "validation.require_identity"
   ],
   "requiredCore": {
@@ -84,6 +85,12 @@
       "inReference": true,
       "inLegacy": true,
       "status": "shared"
+    },
+    {
+      "id": "guard.skip_equal_usernames",
+      "inReference": false,
+      "inLegacy": true,
+      "status": "legacy-only"
     },
     {
       "id": "transform.merge_user_snapshot",

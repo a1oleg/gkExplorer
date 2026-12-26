@@ -66,6 +66,7 @@
       "evidenceIds": [
         "src/global/reducers/users.ts:147:35:147:45",
         "src/global/reducers/users.ts:147:6:147:22",
+        "src/global/reducers/users.ts:151:6:151:57",
         "src/global/reducers/users.ts:152:4:152:31",
         "src/global/reducers/users.ts:155:8:158:3",
         "src/global/reducers/users.ts:157:4:157:34",
@@ -115,6 +116,16 @@
       "sequence": 2
     },
     {
+      "id": "step:guard.skip_equal_usernames",
+      "kind": "guard",
+      "label": "A deep-equality check on usernames avoids applying/replacing a redundant username value",
+      "logicAtom": "guard.skip_equal_usernames",
+      "evidenceIds": [
+        "src/global/reducers/users.ts:151:6:151:57"
+      ],
+      "sequence": 3
+    },
+    {
       "id": "step:transform.merge_user_snapshot",
       "kind": "transform",
       "label": "Incoming snapshot fields are merged with an existing user record while existing fields remain represented",
@@ -122,7 +133,7 @@
       "evidenceIds": [
         "src/global/reducers/users.ts:155:8:158:3"
       ],
-      "sequence": 3
+      "sequence": 4
     },
     {
       "id": "step:cleanup.omit_undefined_fields",
@@ -137,7 +148,7 @@
         "src/global/reducers/users.ts:164:2:164:36",
         "src/global/reducers/users.ts:164:9:164:35"
       ],
-      "sequence": 4
+      "sequence": 5
     },
     {
       "id": "step:conditional.contact_update",
@@ -168,7 +179,7 @@
         "src/global/reducers/users.ts:74:4:74:53",
         "src/global/reducers/users.ts:74:4:74:54"
       ],
-      "sequence": 5
+      "sequence": 6
     },
     {
       "id": "step:effect.persist_user_record",
@@ -182,7 +193,7 @@
         "src/global/reducers/users.ts:66:8:66:31",
         "src/global/reducers/users.ts:77:2:80:5"
       ],
-      "sequence": 6
+      "sequence": 7
     }
   ],
   "logicAtoms": [
@@ -210,6 +221,20 @@
         "src/global/reducers/users.ts:147:6:147:22"
       ],
       "evidenceCount": 2,
+      "details": {
+        "units": [
+          "getUpdatedUser"
+        ]
+      }
+    },
+    {
+      "id": "guard.skip_equal_usernames",
+      "group": "guard",
+      "description": "A deep-equality check on usernames avoids applying/replacing a redundant username value.",
+      "evidenceIds": [
+        "src/global/reducers/users.ts:151:6:151:57"
+      ],
+      "evidenceCount": 1,
       "details": {
         "units": [
           "getUpdatedUser"
@@ -570,6 +595,15 @@
       "startLine": 147
     },
     {
+      "stableId": "src/global/reducers/users.ts:151:6:151:57",
+      "unit": "getUpdatedUser",
+      "file": "src/global/reducers/users.ts",
+      "kind": "call",
+      "syntax": "areDeepEqual(user?.usernames, userUpdate.usernames)",
+      "name": "areDeepEqual",
+      "startLine": 151
+    },
+    {
       "stableId": "src/global/reducers/users.ts:152:4:152:31",
       "unit": "getUpdatedUser",
       "file": "src/global/reducers/users.ts",
@@ -659,7 +693,7 @@
       "id",
       "type"
     ],
-    "generatedAt": "2026-12-24T11:52:42.352744+00:00",
+    "generatedAt": "2026-12-26T07:54:12.971199+00:00",
     "graphCatalog": "cache/function-flow.duckdb",
     "graphProvenance": {
       "id": "8e3ebb54f2e4bfa46a4048aeff6fa62cd4032332518ad3e70bb54d77e2b60448",

@@ -33,7 +33,8 @@ test('drawio inspector parses both process diagrams and sees all flow edges', as
     assert.equal(diagram.warnings.length, 0);
     const vertices = diagram.cells.filter(cell => cell.kind === 'vertex');
     const edges = diagram.cells.filter(cell => cell.kind === 'edge');
-    assert.equal(edges.length, 6);
+    const model = JSON.parse(fs.readFileSync(path.join(extensionRoot, 'processes', action.modelFile), 'utf8'));
+    assert.equal(edges.length, model.steps.length);
     assert(vertices.length >= 13);
     const stableIds = diagram.cells.map(cell => cell.stableId).filter(Boolean);
     assert(stableIds.includes(`gkExplorer:userUpdate:${action.side}:trigger`));

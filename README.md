@@ -43,11 +43,11 @@ diagrams show the normalized states, ordered logic steps and alignment status:
 Both diagrams come from the logic-only alignment pilot:
 
 - macOS/Swift reference: 6 logic atoms, 5 state slots;
-- Telegram TS legacy: 6 logic atoms, 3 state slots;
+- Telegram TS legacy: 7 logic atoms, 3 state slots;
 - shared core, present on both sides: 4 atoms;
 - reference-only: story subscription reconciliation and presence update;
-- legacy-only: identity validation and undefined-field cleanup;
-- all-atoms Jaccard 0.5, required-core coverage 100% / 100%.
+- legacy-only: identity validation, undefined-field cleanup and deep-equal username skip;
+- all-atoms Jaccard 0.4444, required-core coverage 100% / 100%.
 
 The shared atoms are `guard.min_preserves_full`,
 `transform.merge_user_snapshot`, `conditional.contact_update` and
@@ -55,8 +55,9 @@ The shared atoms are `guard.min_preserves_full`,
 function names, file names and AST labels do not enter the score.
 
 The committed diagrams are validated through gkExplorer's own draw.io engine:
-both have 6 orthogonal flow edges, zero findings for the full core rule set in
-rendered mode, and only engine-generated routes reported by `compare_geometry`.
+macOS has 6 orthogonal flow edges and TS has 7, zero findings for the full core
+rule set in rendered mode, and only engine-generated routes reported by
+`compare_geometry`.
 
 ```powershell
 node src/cli.mjs validate_diagram --file diagrams/userUpdate-macos.drawio --mode rendered
